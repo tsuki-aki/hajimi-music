@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>哈基米音乐站 - Hajimi Music</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="player-card">
+
+    <!-- 左侧：正在播放 -->
+    <div class="player-main">
+
+      <img src="cover.jpg" class="cover">
+
+      <h1 id="songTitle">Song 1</h1>
+
+      <p id="artist">Artist 1</p>
+
+      <audio id="audio"></audio>
+
+      <div class="progress-container">
+
+        <span id="currentTime">0:00</span>
+
+        <input
+          type="range"
+          id="progress"
+          value="0"
+          min="0"
+          max="100"
+        >
+
+        <span id="duration">0:00</span>
+
+      </div>
+
+      <div class="controls">
+
+        <button id="prevButton">⏮</button>
+
+        <button id="playButton" class="play-button">▶</button>
+
+        <button id="nextButton">⏭</button>
+
+      </div>
+
+    </div>
+
+
+    <!-- 右侧：歌曲列表 -->
+    <div class="playlist">
+
+      <h2>播放列表</h2>
+
+      <div class="song-item">
+        <span>Song 1</span>
+        <span>Artist 1</span>
+      </div>
+
+      <div class="song-item">
+        <span>Song 2</span>
+        <span>Artist 2</span>
+      </div>
+
+      <div class="song-item">
+        <span>Song 3</span>
+        <span>Artist 3</span>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>
