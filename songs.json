@@ -10,5 +10,18 @@
         "artist": "慎啸",
         "file": "audio/不得不哈-慎啸.m4a",
         "cover": "image/cover.jpeg"
+    },
+    {
+        "title": "123我哈你",
+        "artist": "zjdbbdbb",
+        "file": "audio/123我哈你-zjdbbdbb.m4a",
+        "cover": "image/cover.jpeg"
+    },
+    {
+        "title": "最后一哈",
+        "artist": "沐源鸽",
+        "file": "audio/最后一哈-沐源鸽.m4a",
+        "cover": "image/cover.jpeg"
     }
+
 ]
