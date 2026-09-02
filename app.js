@@ -4,6 +4,8 @@ const playButton = document.getElementById("playButton");
 const prevButton = document.getElementById("prevButton");
 const nextButton = document.getElementById("nextButton");
 
+const volume = document.getElementById("volume");
+
 const progress = document.getElementById("progress");
 
 const currentTimeText = document.getElementById("currentTime");
@@ -11,7 +13,7 @@ const durationText = document.getElementById("duration");
 
 const songTitle = document.getElementById("songTitle");
 const artist = document.getElementById("artist");
-
+const vinyl = document.querySelector(".vinyl");
 
 // 歌曲列表
 const songs = [
@@ -53,13 +55,21 @@ function loadSong(index) {
 playButton.addEventListener("click", function () {
 
   if (audio.paused) {
+
     audio.play();
 
     playButton.textContent = "⏸";
+
+    vinyl.classList.add("playing");
+
   } else {
+
     audio.pause();
 
     playButton.textContent = "▶";
+
+    vinyl.classList.remove("playing");
+
   }
 
 });
@@ -156,6 +166,10 @@ function formatTime(seconds) {
   return `${minutes}:${secs.toString().padStart(2, "0")}`;
 }
 
+//音量控制
+volume.addEventListener("input", function () {
+  audio.volume = volume.value;
+});
 
 // 初始加载第一首
 loadSong(currentSongIndex);
