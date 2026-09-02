@@ -14,7 +14,7 @@ body {
   color: white;
   font-family: Arial, sans-serif;
 
-  background-image: url("background.png");
+  background-image: url("image/background.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -63,7 +63,7 @@ body {
 
   border-radius: 50%;
 
-  background-image: url("kurisu.jpg");
+  background-image: url("image/kurisu.jpg");
   background-size: cover;
   background-position: center;
 
@@ -168,13 +168,11 @@ body {
   overflow: hidden;
 
   background:
-    repeating-radial-gradient(
-      circle at center,
+    repeating-radial-gradient(circle at center,
       #111 0px,
       #111 2px,
       #1d1d1d 3px,
-      #080808 5px
-    );
+      #080808 5px);
 
   box-shadow:
     0 10px 30px rgba(0, 0, 0, 0.45);
@@ -394,12 +392,24 @@ body {
     max-height: 250px;
   }
 
-  .cover {
-    width: 70vw;
-    height: 70vw;
+  .vinyl {
+    width: 220px;
+    height: 220px;
 
-    max-width: 280px;
-    max-height: 280px;
+    min-width: 220px;
+    min-height: 220px;
+
+    max-width: 220px;
+    max-height: 220px;
+  }
+
+  .cover {
+    width: 125px;
+    height: 125px;
+  }
+
+  .top-bar {
+    width: 100%;
   }
 
 }

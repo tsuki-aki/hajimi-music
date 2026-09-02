@@ -4,55 +4,109 @@ const playButton = document.getElementById("playButton");
 const prevButton = document.getElementById("prevButton");
 const nextButton = document.getElementById("nextButton");
 
-const volume = document.getElementById("volume");
-
 const progress = document.getElementById("progress");
+const volume = document.getElementById("volume");
 
 const currentTimeText = document.getElementById("currentTime");
 const durationText = document.getElementById("duration");
 
 const songTitle = document.getElementById("songTitle");
 const artist = document.getElementById("artist");
+
+const cover = document.querySelector(".cover");
 const vinyl = document.querySelector(".vinyl");
 
-// 歌曲列表
-const songs = [
-  {
-    title: "Song 1",
-    artist: "Artist 1",
-    file: "song.m4a"
-  },
+const songList = document.getElementById("songList");
 
-  {
-    title: "Song 2",
-    artist: "Artist 2",
-    file: "song2.m4a"
-  },
 
-  {
-    title: "Song 3",
-    artist: "Artist 3",
-    file: "song3.m4a"
-  }
-];
-
+let songs = [];
 
 let currentSongIndex = 0;
 
 
-// 加载歌曲
+/* =========================
+   读取 songs.json
+========================= */
+
+fetch("songs.json")
+  .then(response => response.json())
+  .then(data => {
+
+    songs = data;
+
+    createSongList();
+
+    loadSong(0);
+
+  })
+  .catch(error => {
+    console.error("歌曲列表读取失败：", error);
+  });
+
+
+/* =========================
+   加载歌曲
+========================= */
+
 function loadSong(index) {
+
   const song = songs[index];
 
   audio.src = song.file;
 
   songTitle.textContent = song.title;
+
   artist.textContent = song.artist;
+
+  cover.src = song.cover;
+
+  currentSongIndex = index;
 }
 
 
-// 播放 / 暂停
-playButton.addEventListener("click", function () {
+/* =========================
+   生成右边播放列表
+========================= */
+
+function createSongList() {
+
+  songList.innerHTML = "";
+
+  songs.forEach(function(song, index) {
+
+    const item = document.createElement("div");
+
+    item.className = "song-item";
+
+    item.innerHTML = `
+      <span>${song.title}</span>
+      <span>${song.artist}</span>
+    `;
+
+    item.addEventListener("click", function() {
+
+      loadSong(index);
+
+      audio.play();
+
+      playButton.textContent = "⏸";
+
+      vinyl.classList.add("playing");
+
+    });
+
+    songList.appendChild(item);
+
+  });
+
+}
+
+
+/* =========================
+   播放 / 暂停
+========================= */
+
+playButton.addEventListener("click", function() {
 
   if (audio.paused) {
 
@@ -75,8 +129,11 @@ playButton.addEventListener("click", function () {
 });
 
 
-// 下一首
-nextButton.addEventListener("click", function () {
+/* =========================
+   下一首
+========================= */
+
+nextButton.addEventListener("click", function() {
 
   currentSongIndex++;
 
@@ -89,11 +146,17 @@ nextButton.addEventListener("click", function () {
   audio.play();
 
   playButton.textContent = "⏸";
+
+  vinyl.classList.add("playing");
+
 });
 
 
-// 上一首
-prevButton.addEventListener("click", function () {
+/* =========================
+   上一首
+========================= */
+
+prevButton.addEventListener("click", function() {
 
   currentSongIndex--;
 
@@ -106,41 +169,17 @@ prevButton.addEventListener("click", function () {
   audio.play();
 
   playButton.textContent = "⏸";
+
+  vinyl.classList.add("playing");
+
 });
 
 
-// 更新时间和进度条
-audio.addEventListener("timeupdate", function () {
+/* =========================
+   自动下一首
+========================= */
 
-  if (!audio.duration) {
-    return;
-  }
-
-  const percent = (audio.currentTime / audio.duration) * 100;
-
-  progress.value = percent;
-
-  currentTimeText.textContent = formatTime(audio.currentTime);
-
-  durationText.textContent = formatTime(audio.duration);
-});
-
-
-// 拖动进度条
-progress.addEventListener("input", function () {
-
-  if (!audio.duration) {
-    return;
-  }
-
-  const newTime = (progress.value / 100) * audio.duration;
-
-  audio.currentTime = newTime;
-});
-
-
-// 一首播放结束后自动下一首
-audio.addEventListener("ended", function () {
+audio.addEventListener("ended", function() {
 
   currentSongIndex++;
 
@@ -152,24 +191,71 @@ audio.addEventListener("ended", function () {
 
   audio.play();
 
-  playButton.textContent = "⏸";
+  vinyl.classList.add("playing");
+
 });
 
 
-// 秒数转换成 3:25
+/* =========================
+   进度条
+========================= */
+
+audio.addEventListener("timeupdate", function() {
+
+  if (!audio.duration) {
+    return;
+  }
+
+  const percent =
+    (audio.currentTime / audio.duration) * 100;
+
+  progress.value = percent;
+
+  currentTimeText.textContent =
+    formatTime(audio.currentTime);
+
+  durationText.textContent =
+    formatTime(audio.duration);
+
+});
+
+
+progress.addEventListener("input", function() {
+
+  if (!audio.duration) {
+    return;
+  }
+
+  audio.currentTime =
+    (progress.value / 100) * audio.duration;
+
+});
+
+
+/* =========================
+   音量
+========================= */
+
+volume.addEventListener("input", function() {
+
+  audio.volume = volume.value;
+
+});
+
+
+/* =========================
+   时间格式
+========================= */
+
 function formatTime(seconds) {
 
-  const minutes = Math.floor(seconds / 60);
+  const minutes =
+    Math.floor(seconds / 60);
 
-  const secs = Math.floor(seconds % 60);
+  const secs =
+    Math.floor(seconds % 60);
 
-  return `${minutes}:${secs.toString().padStart(2, "0")}`;
+  return `${minutes}:${secs
+    .toString()
+    .padStart(2, "0")}`;
 }
-
-//音量控制
-volume.addEventListener("input", function () {
-  audio.volume = volume.value;
-});
-
-// 初始加载第一首
-loadSong(currentSongIndex);
