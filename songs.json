@@ -1,8 +1,14 @@
 [
-  {
-    "title": "不再曼波",
-    "artist": "还给我神ID",
-    "file": "不再曼波-还给我神ID.m4a",
-    "cover": "image/cover.jpg"
-  }
+    {
+        "title": "不再曼波",
+        "artist": "还给我神ID",
+        "file": "audio/不再曼波-还给我神ID.m4a",
+        "cover": "image/cover.jpeg"
+    },
+    {
+        "title": "不得不哈",
+        "artist": "慎啸",
+        "file": "audio/不得不哈-慎啸.m4a",
+        "cover": "image/cover.jpeg"
+    }
 ]

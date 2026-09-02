@@ -17,7 +17,7 @@ const cover = document.querySelector(".cover");
 const vinyl = document.querySelector(".vinyl");
 
 const songList = document.getElementById("songList");
-
+const searchInput = document.getElementById("searchInput");
 
 let songs = [];
 
@@ -68,11 +68,13 @@ function loadSong(index) {
    生成右边播放列表
 ========================= */
 
-function createSongList() {
+function createSongList(filteredSongs = songs) {
 
   songList.innerHTML = "";
 
-  songs.forEach(function(song, index) {
+  filteredSongs.forEach(function(song) {
+
+    const originalIndex = songs.indexOf(song);
 
     const item = document.createElement("div");
 
@@ -85,7 +87,7 @@ function createSongList() {
 
     item.addEventListener("click", function() {
 
-      loadSong(index);
+      loadSong(originalIndex);
 
       audio.play();
 
@@ -101,6 +103,22 @@ function createSongList() {
 
 }
 
+searchInput.addEventListener("input", function() {
+
+  const keyword = searchInput.value.toLowerCase().trim();
+
+  const filteredSongs = songs.filter(function(song) {
+
+    return (
+      song.title.toLowerCase().includes(keyword) ||
+      song.artist.toLowerCase().includes(keyword)
+    );
+
+  });
+
+  createSongList(filteredSongs);
+
+});
 
 /* =========================
    播放 / 暂停

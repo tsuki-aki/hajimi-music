@@ -309,6 +309,61 @@ body {
   overflow-y: auto;
 }
 
+/* 搜索 */
+.search-box {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  width: 100%;
+
+  padding: 0 14px;
+
+  margin-bottom: 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.06);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  transition: all 0.25s ease;
+}
+
+.search-box span {
+  color: rgba(255, 255, 255, 0.55);
+
+  font-size: 18px;
+}
+
+#searchInput {
+  flex: 1;
+
+  padding: 11px 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: white;
+
+  font-size: 14px;
+}
+
+#searchInput::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.search-box:focus-within {
+  background: rgba(255, 255, 255, 0.1);
+
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
 /* 音量控制 */
 .volume-container {
   width: 220px;
