@@ -61,6 +61,8 @@ function loadSong(index) {
   cover.src = song.cover;
 
   currentSongIndex = index;
+
+  updatePlayingIndicator();
 }
 
 
@@ -72,20 +74,20 @@ function createSongList(filteredSongs = songs) {
 
   songList.innerHTML = "";
 
-  filteredSongs.forEach(function(song) {
+  filteredSongs.forEach(function (song) {
 
     const originalIndex = songs.indexOf(song);
 
     const item = document.createElement("div");
 
     item.className = "song-item";
-
+    item.dataset.index = originalIndex;
     item.innerHTML = `
       <span>${song.title}</span>
       <span>${song.artist}</span>
     `;
 
-    item.addEventListener("click", function() {
+    item.addEventListener("click", function () {
 
       loadSong(originalIndex);
 
@@ -100,14 +102,32 @@ function createSongList(filteredSongs = songs) {
     songList.appendChild(item);
 
   });
+  updatePlayingIndicator();
+}
+
+function updatePlayingIndicator() {
+
+  const items = document.querySelectorAll(".song-item");
+
+  items.forEach(function (item) {
+
+    const index = Number(item.dataset.index);
+
+    if (index === currentSongIndex) {
+      item.classList.add("active");
+    } else {
+      item.classList.remove("active");
+    }
+
+  });
 
 }
 
-searchInput.addEventListener("input", function() {
+searchInput.addEventListener("input", function () {
 
   const keyword = searchInput.value.toLowerCase().trim();
 
-  const filteredSongs = songs.filter(function(song) {
+  const filteredSongs = songs.filter(function (song) {
 
     return (
       song.title.toLowerCase().includes(keyword) ||
@@ -124,7 +144,7 @@ searchInput.addEventListener("input", function() {
    播放 / 暂停
 ========================= */
 
-playButton.addEventListener("click", function() {
+playButton.addEventListener("click", function () {
 
   if (audio.paused) {
 
@@ -151,7 +171,7 @@ playButton.addEventListener("click", function() {
    下一首
 ========================= */
 
-nextButton.addEventListener("click", function() {
+nextButton.addEventListener("click", function () {
 
   currentSongIndex++;
 
@@ -174,7 +194,7 @@ nextButton.addEventListener("click", function() {
    上一首
 ========================= */
 
-prevButton.addEventListener("click", function() {
+prevButton.addEventListener("click", function () {
 
   currentSongIndex--;
 
@@ -197,7 +217,7 @@ prevButton.addEventListener("click", function() {
    自动下一首
 ========================= */
 
-audio.addEventListener("ended", function() {
+audio.addEventListener("ended", function () {
 
   currentSongIndex++;
 
@@ -218,7 +238,7 @@ audio.addEventListener("ended", function() {
    进度条
 ========================= */
 
-audio.addEventListener("timeupdate", function() {
+audio.addEventListener("timeupdate", function () {
 
   if (!audio.duration) {
     return;
@@ -238,7 +258,7 @@ audio.addEventListener("timeupdate", function() {
 });
 
 
-progress.addEventListener("input", function() {
+progress.addEventListener("input", function () {
 
   if (!audio.duration) {
     return;
@@ -254,7 +274,7 @@ progress.addEventListener("input", function() {
    音量
 ========================= */
 
-volume.addEventListener("input", function() {
+volume.addEventListener("input", function () {
 
   audio.volume = volume.value;
 
