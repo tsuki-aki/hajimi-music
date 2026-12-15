@@ -465,49 +465,163 @@ body {
 @media (max-width: 768px) {
 
   body {
-    align-items: flex-start;
+    align-items: stretch;
 
-    padding: 20px;
+    padding: 12px;
   }
 
+  /* 顶部作者栏：缩小 */
+  .top-bar {
+    width: 100%;
+
+    padding: 12px 16px;
+
+    margin-bottom: 12px;
+
+    border-radius: 18px;
+  }
+
+  .author-info {
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .author-info h2 {
+    margin-bottom: 2px;
+
+    font-size: 18px;
+  }
+
+  .author-info p {
+    font-size: 12px;
+  }
+
+  /* 播放器：上下排列，高度随内容 */
   .player-card {
     width: 100%;
 
     height: auto;
 
     flex-direction: column;
+
+    border-radius: 20px;
   }
 
   .player-main {
     width: 100%;
 
-    padding: 30px 20px;
-  }
-
-  .playlist {
-    width: 100%;
-
-    max-height: 250px;
+    padding: 22px 18px 18px;
   }
 
   .vinyl {
-    width: 220px;
-    height: 220px;
+    width: 150px;
+    height: 150px;
 
-    min-width: 220px;
-    min-height: 220px;
+    min-width: 150px;
+    min-height: 150px;
 
-    max-width: 220px;
-    max-height: 220px;
+    max-width: 150px;
+    max-height: 150px;
+
+    margin-bottom: 14px;
   }
 
   .cover {
-    width: 125px;
-    height: 125px;
+    width: 86px;
+    height: 86px;
   }
 
-  .top-bar {
+  .player-main h1 {
+    margin: 4px 0 4px;
+
+    font-size: 22px;
+
+    text-align: center;
+  }
+
+  .player-main p {
+    margin-bottom: 10px;
+
+    text-align: center;
+  }
+
+  .controls {
+    gap: 22px;
+
+    margin-top: 14px;
+  }
+
+  .controls button {
+    width: 46px;
+    height: 46px;
+
+    font-size: 18px;
+  }
+
+  .play-button {
+    width: 58px !important;
+    height: 58px !important;
+
+    font-size: 22px !important;
+  }
+
+  /* 手机用侧边音量键调音量（iPhone 上网页音量条无效），隐藏以节省空间 */
+  .volume-container {
+    display: none;
+  }
+
+  /* 播放列表：不限高度，全部展开，跟着页面一起滑 */
+  .playlist {
     width: 100%;
+
+    max-height: none;
+
+    padding: 18px 14px 10px;
+
+    overflow: visible;
+  }
+
+  .playlist h2 {
+    margin-bottom: 12px;
+
+    font-size: 20px;
+  }
+
+  .search-box {
+    margin-bottom: 10px;
+  }
+
+  #songList {
+    overflow: visible;
+
+    padding-right: 0;
+  }
+
+  .song-item {
+    padding: 11px 12px;
+
+    padding-right: 78px;
+
+    margin-bottom: 4px;
+  }
+
+  .song-item.active::after {
+    top: 50%;
+
+    transform: translateY(-50%);
+  }
+
+  /* 版权说明：放到页面最底部，不再挡住列表 */
+  .copyright {
+    position: static;
+
+    margin-top: 12px;
+
+    text-align: center;
   }
 
 }
