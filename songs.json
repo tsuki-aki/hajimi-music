@@ -6,28 +6,69 @@
         "cover": "image/cover.jpeg"
     },
     {
-        "title": "不得不哈",
-        "artist": "慎啸",
-        "file": "audio/不得不哈-慎啸.m4a",
+        "title": "晴天",
+        "artist": "LAI（原唱：周杰伦）",
+        "file": "audio/晴天_LAI.m4a",
         "cover": "image/cover.jpeg"
     },
     {
-        "title": "123我哈你",
-        "artist": "zjdbbdbb",
-        "file": "audio/123我哈你-zjdbbdbb.m4a",
+        "title": "可愛くてごめん",
+        "artist": "LAI（原唱：HoneyWorks）",
+        "file": "audio/可愛くてごめん_LAI.flac",
         "cover": "image/cover.jpeg"
     },
     {
-        "title": "最后一哈",
-        "artist": "沐源鸽",
-        "file": "audio/最后一哈-沐源鸽.m4a",
+        "title": "富士山下",
+        "artist": "LAI（原唱：陈奕迅）",
+        "file": "audio/富士山下_LAI.flac",
         "cover": "image/cover.jpeg"
     },
     {
-        "title": "跳楼机1.1",
-        "artist": "一根华仔",
-        "file": "audio/跳楼机1.1-一根华仔.m4a",
+        "title": "哥只是个传说",
+        "artist": "LAI（原唱：陈旭）",
+        "file": "audio/哥只是个传说_LAI.flac",
+        "cover": "image/cover.jpeg"
+    },
+    {
+        "title": "NEON",
+        "artist": "LAI（原唱：A2O LITE）",
+        "file": "audio/NEON_LAI.flac",
+        "cover": "image/cover.jpeg"
+    },
+    {
+        "title": "雪 Distance",
+        "artist": "LAI（原唱：Capper）",
+        "file": "audio/雪distance_LAI.flac",
+        "cover": "image/cover.jpeg"
+    },
+    {
+        "title": "インドア系ならトラックメイカー",
+        "artist": "LAI（原唱：Yunomi）",
+        "file": "audio/インドア系ならトラックメイカー - Yunomi_LAI.flac",
+        "cover": "image/cover.jpeg"
+    },
+    {
+        "title": "恋愛サーキュレーション",
+        "artist": "LAI（原唱：花澤香菜）",
+        "file": "audio/恋愛サーキュレーション - 花澤香菜_LAI.flac",
+        "cover": "image/cover.jpeg"
+    },
+    {
+        "title": "sweets parade",
+        "artist": "LAI（原唱：花澤香菜）",
+        "file": "audio/sweets parade - 花澤香菜_LAI.flac",
+        "cover": "image/cover.jpeg"
+    },
+    {
+        "title": "有何不可",
+        "artist": "LAI（原唱：许嵩）",
+        "file": "audio/有何不可 - 许嵩_LAI.flac",
+        "cover": "image/cover.jpeg"
+    },
+    {
+        "title": "雨爱",
+        "artist": "LAI（原唱：杨丞琳）",
+        "file": "audio/雨爱 - 杨丞琳_LAI.m4a",
         "cover": "image/cover.jpeg"
     }
-
 ]
